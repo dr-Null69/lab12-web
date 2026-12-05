@@ -1,5 +1,11 @@
-import { Bookmark, Clapperboard, Film, Home } from 'lucide-react'
+import { Bookmark, Clapperboard, Film, Home, Moon, Sun } from 'lucide-react'
+import { useEffect } from 'react'
 import { Link, NavLink, Outlet } from 'react-router'
+import {
+  applyThemeToDocument,
+  usePreferencesStore,
+} from '@/shared/store/usePreferencesStore'
+import { ToastContainer } from '@/shared/ui/ToastContainer'
 
 const navItems = [
   { to: '/', label: 'Головна', icon: Home, end: true },
@@ -8,6 +14,13 @@ const navItems = [
 ] as const
 
 export function RootLayout() {
+  const theme = usePreferencesStore((state) => state.theme)
+  const toggleTheme = usePreferencesStore((state) => state.toggleTheme)
+
+  useEffect(() => {
+    applyThemeToDocument(theme)
+  }, [theme])
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
@@ -22,26 +35,50 @@ export function RootLayout() {
             <span>Movie Explorer</span>
           </Link>
 
-          <nav aria-label="Головна навігація" className="flex items-center gap-1 sm:gap-2">
-            {navItems.map(({ to, label, icon: Icon, end }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={end}
-                className={({ isActive }) =>
-                  [
-                    'inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                    isActive
-                      ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white',
-                  ].join(' ')
-                }
-              >
-                <Icon className="h-4 w-4" aria-hidden="true" />
-                <span>{label}</span>
-              </NavLink>
-            ))}
-          </nav>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <nav aria-label="Головна навігація" className="flex items-center gap-1 sm:gap-2">
+              {navItems.map(({ to, label, icon: Icon, end }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  end={end}
+                  className={({ isActive }) =>
+                    [
+                      'inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                      isActive
+                        ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white',
+                    ].join(' ')
+                  }
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <span className="hidden sm:inline">{label}</span>
+                </NavLink>
+              ))}
+            </nav>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                theme === 'dark'
+                  ? 'Увімкнути світлу тему'
+                  : 'Увімкнути темну тему'
+              }
+              title={
+                theme === 'dark'
+                  ? 'Увімкнути світлу тему'
+                  : 'Увімкнути темну тему'
+              }
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -55,6 +92,8 @@ export function RootLayout() {
           <p>Дані про фільми надано TMDB API.</p>
         </div>
       </footer>
+
+      <ToastContainer />
     </div>
   )
 }
