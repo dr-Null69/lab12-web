@@ -10,6 +10,7 @@ import {
 import type { CatalogFilters } from '@/features/movies/model/movie.types'
 import { MovieCard } from '@/features/movies/ui/MovieCard'
 import { MovieFilters } from '@/features/movies/ui/MovieFilters'
+import { WatchlistButton } from '@/features/watchlist/ui/WatchlistButton'
 import { getErrorMessage } from '@/shared/api/apiError'
 import { usePreferencesStore } from '@/shared/store/usePreferencesStore'
 import { Button } from '@/shared/ui/Button'
@@ -155,6 +156,13 @@ export function CatalogPage() {
                 movie={movie}
                 genresMap={genresMap}
                 viewMode={viewMode}
+                actionSlot={
+                  <WatchlistButton
+                    movie={movie}
+                    size="sm"
+                    fullWidth={viewMode === 'grid'}
+                  />
+                }
               />
             ))}
           </div>

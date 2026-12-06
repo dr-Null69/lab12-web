@@ -1,6 +1,7 @@
 import {
   ArrowLeft,
   Calendar,
+  CheckCircle2,
   Clock,
   ExternalLink,
   Film,
@@ -15,8 +16,11 @@ import {
 } from '@/features/movies/hooks/useMovieDetails'
 import { CastList } from '@/features/movies/ui/CastList'
 import { RecommendationsRow } from '@/features/movies/ui/RecommendationsRow'
+import { useWatchlistStore } from '@/features/watchlist/model/useWatchlistStore'
+import { WatchlistButton } from '@/features/watchlist/ui/WatchlistButton'
 import { getErrorMessage, isApiError } from '@/shared/api/apiError'
 import { RatingBadge } from '@/shared/ui/Badge'
+import { Button } from '@/shared/ui/Button'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Skeleton } from '@/shared/ui/Skeleton'
@@ -88,6 +92,12 @@ export function MovieDetailsPage() {
 
   const movieQuery = useMovieDetails(parsedMovieId)
   const genresQuery = useGenres()
+  const watchlistItem = useWatchlistStore((state) =>
+    parsedMovieId !== null
+      ? state.items.find((item) => item.id === parsedMovieId)
+      : undefined,
+  )
+  const setWatchStatus = useWatchlistStore((state) => state.setWatchStatus)
   const isMovieLoaded = Boolean(movieQuery.data)
 
   const creditsQuery = useMovieCredits(parsedMovieId, isMovieLoaded)
@@ -256,6 +266,38 @@ export function MovieDetailsPage() {
                 <p className="max-w-3xl text-sm leading-relaxed text-slate-200 sm:text-base">
                   {movie.overview || 'Опис фільму тимчасово відсутній.'}
                 </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <WatchlistButton movie={movie} />
+                {watchlistItem ? (
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    onClick={() =>
+                      setWatchStatus(
+                        movie.id,
+                        watchlistItem.status === 'watched'
+                          ? 'planned'
+                          : 'watched',
+                      )
+                    }
+                    leftIcon={
+                      watchlistItem.status === 'watched' ? (
+                        <CheckCircle2
+                          className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <Clock className="h-4 w-4" aria-hidden="true" />
+                      )
+                    }
+                  >
+                    {watchlistItem.status === 'watched'
+                      ? 'Переглянуто'
+                      : 'Хочу подивитись'}
+                  </Button>
+                ) : null}
               </div>
             </div>
 

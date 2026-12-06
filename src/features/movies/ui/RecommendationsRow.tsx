@@ -1,5 +1,6 @@
 import { Sparkles } from 'lucide-react'
 import type { Movie } from '@/features/movies/model/movie.types'
+import { WatchlistButton } from '@/features/watchlist/ui/WatchlistButton'
 import { getErrorMessage } from '@/shared/api/apiError'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
@@ -53,7 +54,12 @@ export function RecommendationsRow({
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {visibleMovies.map((movie) => (
-            <MovieCard key={movie.id} movie={movie} genresMap={genresMap} />
+            <MovieCard
+              key={movie.id}
+              movie={movie}
+              genresMap={genresMap}
+              actionSlot={<WatchlistButton movie={movie} size="sm" fullWidth />}
+            />
           ))}
         </div>
       )}

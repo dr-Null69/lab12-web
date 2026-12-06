@@ -1,6 +1,7 @@
 import { Bookmark, Clapperboard, Film, Home, Moon, Sun } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet } from 'react-router'
+import { useWatchlistStore } from '@/features/watchlist/model/useWatchlistStore'
 import {
   applyThemeToDocument,
   usePreferencesStore,
@@ -16,6 +17,7 @@ const navItems = [
 export function RootLayout() {
   const theme = usePreferencesStore((state) => state.theme)
   const toggleTheme = usePreferencesStore((state) => state.toggleTheme)
+  const watchlistCount = useWatchlistStore((state) => state.items.length)
 
   useEffect(() => {
     applyThemeToDocument(theme)
@@ -53,6 +55,11 @@ export function RootLayout() {
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                   <span className="hidden sm:inline">{label}</span>
+                  {to === '/watchlist' && watchlistCount > 0 ? (
+                    <span className="rounded-full bg-indigo-600 px-1.5 py-0.5 text-[11px] leading-none font-semibold text-white">
+                      {watchlistCount}
+                    </span>
+                  ) : null}
                 </NavLink>
               ))}
             </nav>

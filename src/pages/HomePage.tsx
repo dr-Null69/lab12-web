@@ -15,6 +15,7 @@ import { useTopRatedMovies } from '@/features/movies/hooks/useTopRatedMovies'
 import { useTrendingMovies } from '@/features/movies/hooks/useTrendingMovies'
 import type { Movie } from '@/features/movies/model/movie.types'
 import { MovieCard } from '@/features/movies/ui/MovieCard'
+import { WatchlistButton } from '@/features/watchlist/ui/WatchlistButton'
 import { getErrorMessage } from '@/shared/api/apiError'
 import { usePreferencesStore } from '@/shared/store/usePreferencesStore'
 import { Badge, RatingBadge } from '@/shared/ui/Badge'
@@ -95,7 +96,12 @@ function MovieShowcaseSection({
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {visibleMovies.map((movie) => (
-            <MovieCard key={movie.id} movie={movie} genresMap={genresMap} />
+            <MovieCard
+              key={movie.id}
+              movie={movie}
+              genresMap={genresMap}
+              actionSlot={<WatchlistButton movie={movie} size="sm" fullWidth />}
+            />
           ))}
         </div>
       )}
