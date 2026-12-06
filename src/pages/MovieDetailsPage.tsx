@@ -16,6 +16,7 @@ import {
 } from '@/features/movies/hooks/useMovieDetails'
 import { CastList } from '@/features/movies/ui/CastList'
 import { RecommendationsRow } from '@/features/movies/ui/RecommendationsRow'
+import { MovieReviewSection } from '@/features/reviews/ui/ReviewList'
 import { useWatchlistStore } from '@/features/watchlist/model/useWatchlistStore'
 import { WatchlistButton } from '@/features/watchlist/ui/WatchlistButton'
 import { getErrorMessage, isApiError } from '@/shared/api/apiError'
@@ -348,6 +349,8 @@ export function MovieDetailsPage() {
           </div>
         </div>
       </section>
+
+      <MovieReviewSection movie={movie} />
 
       <CastList
         cast={creditsQuery.data}

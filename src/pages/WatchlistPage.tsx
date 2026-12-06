@@ -10,6 +10,8 @@ import {
 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { useAllReviews } from '@/features/reviews/hooks/useReviews'
+import { UserReviewsPanel } from '@/features/reviews/ui/ReviewList'
 import type { CollectionFormValues } from '@/features/watchlist/model/collection.schema'
 import { useWatchlistStore } from '@/features/watchlist/model/useWatchlistStore'
 import type {
@@ -52,6 +54,7 @@ export function WatchlistPage() {
 
   const items = useWatchlistStore((state) => state.items)
   const collections = useWatchlistStore((state) => state.collections)
+  const reviewsQuery = useAllReviews()
   const setWatchStatus = useWatchlistStore((state) => state.setWatchStatus)
   const removeFromWatchlist = useWatchlistStore(
     (state) => state.removeFromWatchlist,
@@ -164,6 +167,7 @@ export function WatchlistPage() {
         activeTab={activeTab}
         moviesCount={items.length}
         collectionsCount={collections.length}
+        reviewsCount={reviewsQuery.data?.length}
         onTabChange={(tab) => updateParams({ tab })}
       />
 
@@ -480,18 +484,7 @@ export function WatchlistPage() {
           )}
         </section>
       ) : (
-        <EmptyState
-          title="Ще немає власних оцінок"
-          description="Оцінки та відгуки, які ви залишаєте на сторінках фільмів, відображатимуться у цьому розділі."
-          action={
-            <Link
-              to="/movies"
-              className="inline-flex h-10 items-center rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white hover:bg-indigo-700"
-            >
-              Знайти фільм для оцінки
-            </Link>
-          }
-        />
+        <UserReviewsPanel />
       )}
 
       <Modal
