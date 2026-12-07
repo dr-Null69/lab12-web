@@ -83,14 +83,11 @@ export function MovieReviewSection({ movie }: MovieReviewSectionProps) {
   const handleConfirmDelete = () => {
     const review = reviewQuery.data
     if (!review) return
-    deleteMutation.mutate(
-      { reviewId: review.id, movieId: review.movieId },
-      {
-        onSuccess() {
-          setIsDeleteModalOpen(false)
-        },
+    deleteMutation.mutate(review.id, {
+      onSuccess() {
+        setIsDeleteModalOpen(false)
       },
-    )
+    })
   }
 
   return (
@@ -298,14 +295,11 @@ export function UserReviewsPanel() {
 
   const handleConfirmDelete = () => {
     if (!deletingReview) return
-    deleteMutation.mutate(
-      { reviewId: deletingReview.id, movieId: deletingReview.movieId },
-      {
-        onSuccess() {
-          setDeletingReview(null)
-        },
+    deleteMutation.mutate(deletingReview.id, {
+      onSuccess() {
+        setDeletingReview(null)
       },
-    )
+    })
   }
 
   if (reviewsQuery.isPending) {
@@ -410,7 +404,7 @@ export function UserReviewsPanel() {
             }}
             isDeleting={
               deleteMutation.isPending &&
-              deleteMutation.variables?.reviewId === review.id
+              deleteMutation.variables === review.id
             }
           />
         ))}

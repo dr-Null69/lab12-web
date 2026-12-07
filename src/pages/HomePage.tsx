@@ -10,7 +10,6 @@ import {
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useGenres } from '@/features/movies/hooks/useGenres'
-import { usePrefetchMovie } from '@/features/movies/hooks/usePrefetchMovie'
 import { useTopRatedMovies } from '@/features/movies/hooks/useTopRatedMovies'
 import { useTrendingMovies } from '@/features/movies/hooks/useTrendingMovies'
 import type { Movie } from '@/features/movies/model/movie.types'
@@ -113,7 +112,6 @@ export function HomePage() {
   const [searchInput, setSearchInput] = useState('')
   const navigate = useNavigate()
   const addRecentSearch = usePreferencesStore((state) => state.addRecentSearch)
-  const prefetchMovie = usePrefetchMovie()
 
   const genresQuery = useGenres()
   const trendingQuery = useTrendingMovies()
@@ -195,8 +193,6 @@ export function HomePage() {
               {featuredMovie ? (
                 <Link
                   to={`/movies/${featuredMovie.id}`}
-                  onMouseEnter={() => prefetchMovie(featuredMovie.id)}
-                  onFocus={() => prefetchMovie(featuredMovie.id)}
                   className="inline-flex h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white transition-colors hover:bg-indigo-500"
                 >
                   <span>Детальніше про фільм</span>

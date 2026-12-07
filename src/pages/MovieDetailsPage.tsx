@@ -99,13 +99,9 @@ export function MovieDetailsPage() {
       : undefined,
   )
   const setWatchStatus = useWatchlistStore((state) => state.setWatchStatus)
-  const isMovieLoaded = Boolean(movieQuery.data)
 
-  const creditsQuery = useMovieCredits(parsedMovieId, isMovieLoaded)
-  const recommendationsQuery = useMovieRecommendations(
-    parsedMovieId,
-    isMovieLoaded,
-  )
+  const creditsQuery = useMovieCredits(parsedMovieId)
+  const recommendationsQuery = useMovieRecommendations(parsedMovieId)
 
   const genresMap = useMemo(
     () =>

@@ -90,10 +90,7 @@ export function PersonDetailsPage() {
 
   const personQuery = usePersonDetails(parsedPersonId)
   const genresQuery = useGenres()
-  const filmographyQuery = usePersonFilmography(
-    parsedPersonId,
-    Boolean(personQuery.data),
-  )
+  const filmographyQuery = usePersonFilmography(parsedPersonId)
 
   const genresMap = useMemo(
     () =>

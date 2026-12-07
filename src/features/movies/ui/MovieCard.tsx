@@ -1,7 +1,6 @@
 import { Calendar, Film } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { usePrefetchMovie } from '@/features/movies/hooks/usePrefetchMovie'
 import type { Movie } from '@/features/movies/model/movie.types'
 import type { CatalogViewMode } from '@/shared/store/usePreferencesStore'
 import { Badge, RatingBadge } from '@/shared/ui/Badge'
@@ -19,24 +18,14 @@ export function MovieCard({
   viewMode = 'grid',
   actionSlot,
 }: MovieCardProps) {
-  const prefetchMovie = usePrefetchMovie()
-
   const genreNames = movie.genreIds
     .map((id) => genresMap?.get(id))
     .filter((name): name is string => Boolean(name))
     .slice(0, 2)
 
-  const handlePrefetch = () => {
-    prefetchMovie(movie.id)
-  }
-
   if (viewMode === 'list') {
     return (
-      <article
-        onMouseEnter={handlePrefetch}
-        onFocus={handlePrefetch}
-        className="group flex flex-col gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 transition-shadow hover:shadow-md sm:flex-row dark:border-slate-800 dark:bg-slate-900"
-      >
+      <article className="group flex flex-col gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 transition-shadow hover:shadow-md sm:flex-row dark:border-slate-800 dark:bg-slate-900">
         <Link
           to={`/movies/${movie.id}`}
           className="relative aspect-2/3 w-full shrink-0 overflow-hidden rounded-xl bg-slate-100 sm:w-32 dark:bg-slate-800"
@@ -93,11 +82,7 @@ export function MovieCard({
   }
 
   return (
-    <article
-      onMouseEnter={handlePrefetch}
-      onFocus={handlePrefetch}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
-    >
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
       <Link
         to={`/movies/${movie.id}`}
         className="relative aspect-2/3 w-full overflow-hidden bg-slate-100 dark:bg-slate-800"

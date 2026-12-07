@@ -17,14 +17,11 @@ export function usePersonDetails(personId: number | null) {
   })
 }
 
-export function usePersonFilmography(
-  personId: number | null,
-  isPersonLoaded = true,
-) {
+export function usePersonFilmography(personId: number | null) {
   return useQuery({
     queryKey: personKeys.filmography(personId ?? 0),
     queryFn: ({ signal }) =>
       tmdbPersonRepository.getPersonFilmography(personId!, signal),
-    enabled: personId !== null && personId > 0 && isPersonLoaded,
+    enabled: personId !== null && personId > 0,
   })
 }

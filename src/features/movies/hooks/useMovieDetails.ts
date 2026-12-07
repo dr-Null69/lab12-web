@@ -10,26 +10,20 @@ export function useMovieDetails(movieId: number | null) {
   })
 }
 
-export function useMovieCredits(
-  movieId: number | null,
-  isMovieLoaded = true,
-) {
+export function useMovieCredits(movieId: number | null) {
   return useQuery({
     queryKey: movieKeys.credits(movieId ?? 0),
     queryFn: ({ signal }) =>
       tmdbMovieRepository.getMovieCredits(movieId!, signal),
-    enabled: movieId !== null && movieId > 0 && isMovieLoaded,
+    enabled: movieId !== null && movieId > 0,
   })
 }
 
-export function useMovieRecommendations(
-  movieId: number | null,
-  isMovieLoaded = true,
-) {
+export function useMovieRecommendations(movieId: number | null) {
   return useQuery({
     queryKey: movieKeys.recommendations(movieId ?? 0),
     queryFn: ({ signal }) =>
       tmdbMovieRepository.getMovieRecommendations(movieId!, signal),
-    enabled: movieId !== null && movieId > 0 && isMovieLoaded,
+    enabled: movieId !== null && movieId > 0,
   })
 }
